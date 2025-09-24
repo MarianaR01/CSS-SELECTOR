@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS SELECTORS</title>
+
+    <style>
+        /*Seleccionar por el nombre de la etiqueta del elemento.
+        Por ejemplo, si queremos seleccionar todos los parrafos*/
+
+        /* p{
+            color: palevioletred;
+            background-color: aqua;
+        } */
+
+        /*Seleccionar por el atributo id del elemento.
+        Por ejemplo, seleccionar un parrafo que tenga el valor del atributo id igual a p2*/
+
+        /* #p2 {
+            color: brown;
+            background-color: burlywood;
+        } */
+
+        /* Seleccionar por el valor del atributo class del elemento.
+        Lo cual permite seleccionar elementos varios, que sean de la misma clase.
+        A manera de ejemplo: Seleccionamos todos los elementos, parrafos de la clase insideDivs */
+
+        /*.insideDivs {
+            color: yellowgreen;
+            background-color: violet;
+        }*/
+
+        /*A partir de este momento empezamos con otros selectores, sin abarcarlos todos todavia, porque no hemos visto los
+        elementos que van dentro de los formularios todavia */
+
+        /*Seleccionar todos los parrafos que son hijos de los elementos div*/
+        /*Cada vez que el navegador renderiza nuestro documento, crea un arbol ccon todos los elementos del documento, para acceder a los elementos del documento, para poder acceder a los elementos utilizando una terminologia de padre, hijos, hermano, ancestros, etc.*/
+
+        /* div > p {
+            color: aqua;
+            font-size: 200%;
+            background-color: azure;
+        } */
+
+        /* Seleccionar todos los parrafos que esten dentro de div, sin que tengan que ser hijos (children) */
+
+        /* div p {
+            color: aqua;
+            font-size: 200%;
+            background-color: azure;
+        } */
+
+        /* Podemos seleccionar varios elementos separados por coma 
+        Ejemplo: Seleccionar parrafo con id p1 y los li*/
+
+        /* #p1, li {
+            color: aqua;
+            font-size: 200%;
+            background-color: blue;
+        } */
+
+        /* Seleccionar los parrafos que estan proximos a un elemento ul */
+
+        /* ul + p {
+            color: aqua;
+            font-size: 200%;
+            background-color: blue;
+        } */
+
+        /* Seleccionar elementos parrafos que sean hermanos de elementos div */
+
+        /* div ~ p {
+            color: aqua;
+            font-size: 200%;
+            background-color: blue;
+        } */
+
+        /* Seleccionar los parrafos de la clase insideDivs */
+
+        /* p.insideDivs {
+            color: aqua;
+            font-size: 200%;
+            background-color: blue;
+        } */
+
+        /* Seleccionar por el atributo del elemento
+        Ejemplo: Seleccionar los elementos que tienen atributo id */
+
+        /* [id] {
+            color: aqua;
+            font-size: 200%;
+            background-color: blue;
+        } */
+
+        /* Seleccionar los elementes que en el atributo title tengan la palabra ahora, en cualquier sitio,
+        es decir, que el atributo title contenga la palabra ahora */
+
+        /* [title*=ahora] {
+            font-size: 200%;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        } */
+
+        /* Seleccionar los elementos donde la palabra ahora aparece al principio del atributo title */
+
+        /* [title^=ahora] {
+            font-size: 200%;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        } */
+
+        /* Seleccionar los elementos donde la palabra ahora aparece al principio del atributo title */
+
+        [title$=ahora] {
+            font-size: 200%;
+            color: white;
+            background-color: black;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>CSS Selectors Testing</h1>
+
+    <!-- Elemento HTML div es un container (contenedor) es decir, un elemento que se utiliza para que contenga otros elementos HTML, y este elemento es de tipo display block, que no permite que otros elementos se ubiquen junto a el en la misma linea, porque cuando el navegador (Chrome, por ejemplo), renderiza un elemento de este tipo, agrega un cambio de linea al principio y al final de dicho elemento.-->
+
+    <div>
+
+        <section class="insideDivs">
+            <p>Parrafo dentro de una section</p>
+        </section>
+
+        <!-- p*3#p$>lorem -->
+
+        <p id="p1">Lorem ipsum dolor sit amet, consectetur adipisicing elit. In repellendus, distinctio repudiandae, dolores provident exercitationem aliquam laboriosam consectetur deleniti, repellat tempora quam. Libero excepturi culpa, laborum veritatis quas eius facilis!</p>
+        <p id="p2">Quis, temporibus! Voluptate ipsam, reprehenderit maiores provident cupiditate aspernatur excepturi enim obcaecati aperiam quas aliquam ab repudiandae facilis quaerat fugit fugiat impedit architecto alias numquam laborum magni eveniet sapiente consectetur?</p>
+        <p id="p3">Corrupti quidem laudantium perferendis placeat id nostrum? Quia inventore, neque sint beatae nihil maxime porro sed, tenetur illo fugiat quibusdam? Quam est vero assumenda quaerat dolorem itaque officiis quas animi.</p>
+
+        <!-- ol>li*3{Elemento $} -->
+
+        <ol>
+            <li>Elemento 1</li>
+            <li>Elemento 2</li>
+            <li>Elemento 3</li>
+        </ol>
+
+        <div>
+            <!-- p*2.insideDivs>lorem -->
+
+            <p class="insideDivs">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eligendi sapiente et quam obcaecati iure cumque aliquam asperiores molestiae? Aperiam error laboriosam laborum excepturi necessitatibus atque minima eum sapiente quaerat. Repellendus!</p>
+            <p class="insideDivs">Eligendi maxime nam vel sunt fugit sed dignissimos, non possimus similique voluptas obcaecati error nesciunt inventore magni quia praesentium dolore culpa rerum earum sint magnam. Quaerat eum eos vel consequuntur.</p>
+        </div>
+
+    </div>
+
+    <!-- ul>li*3{Elemento $$} -->
+
+    <ul>
+        <li>Elemento 01</li>
+        <li>Elemento 02</li>
+        <li>Elemento 03</li>
+    </ul>
+
+    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Voluptatum corporis impedit, ab, officiis repellat ullam modi sed nulla, placeat dignissimos iusto accusamus magnam. Ipsam maxime cupiditate quaerat laudantium dicta accusamus?</p>
+
+    <!-- ul>li*3>a{Link al sitio $} -->
+
+    <ul>
+        <li><a href="pagina1.html">Link al sitio 1</a></li>
+        <li><a href="#">Link al sitio 2</a></li>
+        <li><a href="https://google.es">Link al sitio 3</a></li>
+    </ul>
+
+    <button title="Presioname ahora">Click Me</button>
+    <button title="ahora puedes hacer click aqui">Me puedes pulsar</button>
+</body>
+</html>
